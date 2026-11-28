@@ -1,1 +1,41 @@
 """Defines the ClientTransactionDialog class."""
+
+__author__ = "Dong Le Quoc Bao"
+__version__ = "1.0.0"
+# pylint: disable=no-member
+
+from decimal import Decimal, InvalidOperation
+
+from PySide6.QtCore import Slot
+from PySide6.QtWidgets import QMessageBox
+
+from account.bank_account import BankAccount
+
+from ui.base.transaction_dialog import TransactionDialog
+
+class ClientTransactionDialog(TransactionDialog):
+    """Represents a dialog for depositing to or withdrawing from a BankAccount"""
+    
+    def __init__(self, account: BankAccount) -> None:
+        """Initializes a new instance of the ClientTransactionDialog class.
+
+        Args:
+            account (BankAccount): The account being processed.
+        """
+
+        super().__init__()
+
+        self.__account = account
+
+        self.setWindowTitle("Yarrow-Mullein Bank :: Account Transaction")
+
+        self._account_number_label.setText(str(account.account_id))
+        self._current_balance_label.setText(f"${account.balance:,.2f}")
+        self._transaction_type_combobox.setCurrentIndex(-1)
+        self._transaction_type_combobox.setFocus()
+        self._amount_line_edit.clear()
+        self._transaction_error_label.clear()
+
+        self._process_transaction_button.clicked.connect(
+            self.__process_button_clicked)
+    
