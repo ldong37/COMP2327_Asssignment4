@@ -66,4 +66,22 @@ class ClientTransactionDialog(TransactionDialog):
         self._transaction_error_label.clear()
         
         
+        message_box = QMessageBox(self)
+        message_box.setWindowTitle("Process Transaction")
+        message_box.setIcon(QMessageBox.Icon.Question)
+        message_box.setText(f"{transaction_type} ${amount:,.2f}\n"
+                            "Complete this transaction?")
+        message_box.setStandardButtons(QMessageBox.StandardButton.Yes
+                                       | QMessageBox.StandardButton.No
+                                       | QMessageBox.StandardButton.Cancel)
+        message_box.setDefaultButton(QMessageBox.StandardButton.Cancel)
+
+        choice = message_box.exec()
+
+        if choice == QMessageBox.StandardButton.No:
+            self.done(0)
+        elif choice == QMessageBox.StandardButton.Yes:
+            self.__process_transaction(transaction_type, amount)
+        
+        
     
