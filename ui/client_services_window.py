@@ -175,4 +175,22 @@ class ClientServicesWindow(MainWindow):
 
         self.__reset_display()
 
-    
+    @Slot()
+    def __search_button_clicked(self) -> None:
+        """Looks up the client and displays their details."""
+
+        self._client_number_line_edit.setFocus()
+        self._client_number_line_edit.selectAll()
+
+        client = self.__find_client(self._client_number_line_edit.text().strip())
+
+        if client is None:
+            self._search_error_label.setText("Client not found")
+            self._search_error_label.setVisible(True)
+            return
+
+        self._search_error_label.setVisible(False)
+        self._search_button.setEnabled(False)
+        self._name_label.setText(f"{client[1]} {client[2]}")
+        self._email_label.setText(client[3])
+        self.__populate_account_table(client[4])
