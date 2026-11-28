@@ -221,3 +221,10 @@ class ClientServicesWindow(MainWindow):
         """Closes the window."""
 
         self.close()
+        
+    @Slot()
+    def __clear_action_triggered(self) -> None:
+        """Resets the window back to its initial state."""
+
+        self._client_number_line_edit.clear()
+        self.__reset_display()
