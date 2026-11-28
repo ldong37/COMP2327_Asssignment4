@@ -123,6 +123,7 @@ class ClientServicesWindow(MainWindow):
                             AccountStatus(int(account_data[3])))
 
         return self.__accounts[account_number]
+    
     def __current_balance(self, account_data: list) -> Decimal:
         """Returns the latest balance of an account.
 
@@ -137,3 +138,33 @@ class ClientServicesWindow(MainWindow):
             return self.__accounts[account_data[0]].balance
 
         return Decimal(account_data[2])
+     
+    def __populate_account_table(self, accounts: list) -> None:
+        """Adds a row to the accounts table for each account.
+
+        Args:
+            accounts (list): The account data of the client.
+        """
+
+        self._account_table.setRowCount(0)
+
+        for account_data in accounts:
+            row = self._account_table.rowCount()
+            self._account_table.insertRow(row)
+
+            number_item = QTableWidgetItem(account_data[0])
+            number_item.setTextAlignment(
+                Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+
+            balance_item = QTableWidgetItem(
+                f"${self.__current_balance(account_data):,.2f}")
+            balance_item.setTextAlignment(
+                Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+
+            status = AccountStatus(int(account_data[3])).name
+            status_item = QTableWidgetItem(status)
+            status_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+
+            self._account_table.setItem(row, 0, number_item)
+            self._account_table.setItem(row, 1, balance_item)
+            self._account_table.setItem(row, 2, status_item)
