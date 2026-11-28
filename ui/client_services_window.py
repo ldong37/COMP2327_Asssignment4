@@ -123,3 +123,17 @@ class ClientServicesWindow(MainWindow):
                             AccountStatus(int(account_data[3])))
 
         return self.__accounts[account_number]
+    def __current_balance(self, account_data: list) -> Decimal:
+        """Returns the latest balance of an account.
+
+        Args:
+            account_data (list): The account data.
+
+        Returns:
+            Decimal: The balance.
+        """
+
+        if account_data[0] in self.__accounts:
+            return self.__accounts[account_data[0]].balance
+
+        return Decimal(account_data[2])
