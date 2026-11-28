@@ -67,3 +67,18 @@ class ClientServicesWindow(MainWindow):
             ["1004", "Diana", "Prince", "diana.prince@ymbank.ca",
              [["44444444", "1004", "1500.50", "1"]]],
         ]
+       
+    def __reset_display(self) -> None:
+        """Sets the widgets to their initial state, except the text of
+        the client number line edit."""
+
+        self._name_label.clear()
+        self._email_label.clear()
+        self._search_error_label.clear()
+        self._search_error_label.setVisible(False)
+        self._search_button.setEnabled(True)
+        self._account_table.setRowCount(0)
+        self._client_number_line_edit.setFocus()
+        
+        
+    
