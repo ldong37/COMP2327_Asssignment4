@@ -194,3 +194,23 @@ class ClientServicesWindow(MainWindow):
         self._name_label.setText(f"{client[1]} {client[2]}")
         self._email_label.setText(client[3])
         self.__populate_account_table(client[4])
+        
+    @Slot(int, int)
+    def __account_row_double_clicked(self, row: int, column: int) -> None:
+        """Shows the transaction dialog for an active account.
+
+        Args:
+            row (int): The row that was double clicked.
+            column (int): The column that was double clicked.
+        """
+
+        status = self._account_table.item(row, 2).text()
+
+        if status != AccountStatus.ACTIVE.name:
+            return
+
+        account = self.__get_account(self._account_table.item(row, 0).text())
+        dialog = ClientTransactionDialog(account)
+
+        if int(dialog.exec()) == 0:
+            self._account_table.item(row, 1).setText(f"${account.balance:,.2f}")
