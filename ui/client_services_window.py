@@ -2,6 +2,7 @@
 
 __author__ = "Dong Le Quoc Bao"
 __version__ = "1.0.0"
+# pylint: disable=no-member
 
 from decimal import Decimal
 
