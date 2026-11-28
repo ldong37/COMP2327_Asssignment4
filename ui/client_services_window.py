@@ -214,3 +214,10 @@ class ClientServicesWindow(MainWindow):
 
         if int(dialog.exec()) == 0:
             self._account_table.item(row, 1).setText(f"${account.balance:,.2f}")
+    
+    
+    @Slot()
+    def __exit_action_triggered(self) -> None:
+        """Closes the window."""
+
+        self.close()
