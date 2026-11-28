@@ -42,3 +42,28 @@ class ClientServicesWindow(MainWindow):
         self._exit_action.triggered.connect(self.__exit_action_triggered)
         self._clear_action.triggered.connect(self.__clear_action_triggered)
         self._about_action.triggered.connect(self.__about_action_triggered)
+        
+    
+    def __load_client_data(self) -> list:
+       """Returns a list containing all clients and their accounts.
+          Returns:
+            list: A list of clients. Each client is a list structured as
+                [client id, first name, last name, email, [accounts]].
+                Each account is a list structured as
+                [account id, client id, balance, status].
+       """
+        
+         # Status digits: 0 = INACTIVE, 1 = ACTIVE, 2 = SUSPENDED, 3 = CLOSED
+       return [
+            ["1001", "Pixell", "River", "pixell.river@ymbank.ca",
+             [["11111111", "1001", "1000.00", "1"],
+              ["11111112", "1001", "250.75", "2"]]],
+            ["1002", "Bruce", "Wayne", "bruce.wayne@ymbank.ca",
+             [["22222222", "1002", "5000.00", "1"]]],
+            ["1003", "Clark", "Kent", "clark.kent@ymbank.ca",
+             [["33333333", "1003", "75.10", "1"],
+              ["33333334", "1003", "0.00", "0"],
+              ["33333335", "1003", "12.00", "3"]]],
+            ["1004", "Diana", "Prince", "diana.prince@ymbank.ca",
+             [["44444444", "1004", "1500.50", "1"]]],
+        ]
