@@ -21,7 +21,7 @@ from ui.client_transaction_dialog import ClientTransactionDialog
 class ClientServicesWindow(MainWindow):
     """Represents the main window of the client services application"""
     
-    def __init__(self) _> None:
+    def __init__(self) -> None:
         """Initializes a new instance of the Client ServicesWindow class"""
        
         super().__init__()
