@@ -168,3 +168,11 @@ class ClientServicesWindow(MainWindow):
             self._account_table.setItem(row, 0, number_item)
             self._account_table.setItem(row, 1, balance_item)
             self._account_table.setItem(row, 2, status_item)
+            
+    @Slot()
+    def __client_number_changed(self) -> None:
+        """Resets the display when the client number text changes."""
+
+        self.__reset_display()
+
+    
