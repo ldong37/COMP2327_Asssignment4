@@ -228,3 +228,9 @@ class ClientServicesWindow(MainWindow):
 
         self._client_number_line_edit.clear()
         self.__reset_display()
+        
+    @Slot()
+    def __about_action_triggered(self) -> None:
+        """Shows the about dialog."""
+
+        AboutDialog().exec()
