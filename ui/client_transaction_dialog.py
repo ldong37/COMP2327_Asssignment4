@@ -84,4 +84,25 @@ class ClientTransactionDialog(TransactionDialog):
             self.__process_transaction(transaction_type, amount)
         
         
-    
+    def __process_transaction(self, transaction_type: str, amount: Decimal) -> None:
+        """Applies the transaction to the account and closes the dialog.
+
+        Args:
+            transaction_type (str): Either Deposit or Withdraw.
+            amount (Decimal): The amount of the transaction.
+        """
+
+        try:
+            if transaction_type == "Deposit":
+                self.__account.deposit(amount)
+            else:
+                self.__account.withdraw(amount)
+        except Exception:
+            QMessageBox.critical(self,
+                                 "Transaction Error!",
+                                 "An error occurred while processing the "
+                                 "transaction.")
+            self.done(1)
+            return
+
+        self.done(0)
