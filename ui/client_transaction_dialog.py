@@ -39,3 +39,31 @@ class ClientTransactionDialog(TransactionDialog):
         self._process_transaction_button.clicked.connect(
             self.__process_button_clicked)
     
+    @Slot()
+    def __process_button_clicked(self) -> None:
+        """Validates the input, confirms and processes the transaction."""
+
+        transaction_type = self._transaction_type_combobox.currentText()
+
+        if self._transaction_type_combobox.currentIndex() == -1:
+            self._transaction_error_label.setText(
+                "Please choose a transaction type.")
+            return
+
+        try:
+            amount = Decimal(self._amount_line_edit.text().strip())
+        except InvalidOperation:
+            amount = None
+
+        if (amount is None
+                or not amount.is_finite()
+                or amount <= 0
+                or amount.as_tuple().exponent < -2):
+            self._transaction_error_label.setText(
+                "Please enter a valid amount.")
+            return
+
+        self._transaction_error_label.clear()
+        
+        
+    
