@@ -96,3 +96,30 @@ class ClientServicesWindow(MainWindow):
                 return client
 
         return None
+     
+    def __get_account(self, account_number: str) -> BankAccount:
+        """Returns the BankAccount for the account number. The account
+        is created the first time it is requested so that changes to
+        its balance persist between searches.
+
+        Args:
+            account_number (str): The account number.
+
+        Returns:
+            BankAccount: The bank account.
+        """
+
+        if account_number not in self.__accounts:
+            for client_data in self.__clients:
+                for account_data in client_data[4]:
+                    if account_data[0] == account_number:
+                        owner = Client(int(client_data[0]),
+                                       f"{client_data[1]} {client_data[2]}",
+                                       client_data[3])
+                        self.__accounts[account_number] = BankAccount(
+                            int(account_data[0]),
+                            Decimal(account_data[2]),
+                            owner,
+                            AccountStatus(int(account_data[3])))
+
+        return self.__accounts[account_number]
