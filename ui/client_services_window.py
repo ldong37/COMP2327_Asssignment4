@@ -81,4 +81,18 @@ class ClientServicesWindow(MainWindow):
         self._client_number_line_edit.setFocus()
         
         
-    
+    def __find_client(self, client_number: str) -> list | None:
+        """Finds a client by client number.
+
+        Args:
+            client_number (str): The client number to search for.
+
+        Returns:
+            list | None: The client data, or None if not found.
+        """
+
+        for client in self.__clients:
+            if client[0] == client_number:
+                return client
+
+        return None
